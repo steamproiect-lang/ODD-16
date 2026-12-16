@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ODD 16 – Paix, justice et institutions efficaces</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Fredoka:wght@500;600;700&display=swap');
+
+:root {
+  --blue: #00689D;
+  --blue-dark: #06486B;
+  --blue-light: #E6F2F9;
+  --cream: #F5F8FC;
+  --ink: #19364B;
+  --yellow: #F5C542;
+  --green: #46A985;
+  --orange: #E98B3C;
+  --pink: #D95779;
+  --purple: #7958B5;
+  --border: #DCE7EF;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+}
+
+button { font-family: inherit; }
+
+header {
+  background: white;
+  padding: 10px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 3px 15px #17374d12;
+}
+
+.logo img {
+  width: 74px;
+  height: 74px;
+  display: block;
+  object-fit: contain;
+}
+
+nav {
+  display: flex;
+  gap: 22px;
+  align-items: center;
+}
+
+nav a {
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 900;
+  font-size: 14px;
+}
+
+nav a:hover { color: var(--blue); }
+
+/* BANDE ODD 16 */
+.brand-line {
+  height: 6px;
+  width: 100%;
+  background: var(--blue);
+}
+
+/* HERO */
+.hero {
+  background: var(--blue);
+  color: white;
+  padding: 75px 7% 70px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "✌";
+  position: absolute;
+  right: 7%;
+  top: -35px;
+  font-size: 300px;
+  opacity: .09;
+  transform: rotate(-15deg);
+}
+
+.hero-content {
+  max-width: 800px;
+  position: relative;
+  z-index: 2;
+}
+
+.tag {
+  display: inline-block;
+  padding: 9px 15px;
+  border-radius: 30px;
+  background: #ffffff20;
+  border: 1px solid #ffffff50;
+  font-weight: 900;
+  margin-bottom: 22px;
+}
+
+.hero h1 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: clamp(40px, 6vw, 76px);
+  line-height: 1.05;
+  margin-bottom: 22px;
+}
+
+.hero h1 span { color: var(--yellow); }
+
+.hero p {
+  max-width: 650px;
+  font-size: 18px;
+  line-height: 1.75;
+}
+
+.btn {
+  display: inline-block;
+  border: 0;
+  padding: 14px 24px;
+  background: var(--yellow);
+  color: var(--ink);
+  border-radius: 14px;
+  font-weight: 900;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  margin-top: 24px;
+  transition: .2s;
+}
+
+.btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 5px 0 #b28d20;
+}
+
+/* SECTIONS */
+section { padding: 65px 7%; }
+
+.section-title {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-title small {
+  text-transform: uppercase;
+  color: var(--blue);
+  font-weight: 900;
+  letter-spacing: 2px;
+}
+
+.section-title h2 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 42px;
+  margin-top: 8px;
+}
+
+.section-title p {
+  max-width: 680px;
+  color: #687B8D;
+  line-height: 1.75;
+  margin: 12px auto 0;
+}
+
+/* CARDS */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.card {
+  background: white;
+  border-radius: 22px;
+  padding: 25px;
+  box-shadow: 0 5px 20px #19364b08;
+  transition: .2s;
+}
+
+.card:hover { transform: translateY(-5px); }
+
+.card .emoji {
+  font-size: 42px;
+  margin-bottom: 15px;
+}
+
+.card h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #687B8D;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.card-blue { border-top: 5px solid var(--blue); }
+.card-yellow { border-top: 5px solid var(--yellow); }
+.card-green { border-top: 5px solid var(--green); }
+.card-pink { border-top: 5px solid var(--pink); }
+
+/* APPRENDRE */
+.learn-section { background: #EAF2F8; }
+
+.learn-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+.learn-text, .rules {
+  border-radius: 25px;
+  padding: 32px;
+}
+
+.learn-text { background: white; }
+
+.learn-text h3, .rules h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 28px;
+  margin-bottom: 15px;
+}
+
+.learn-text p {
+  color: #687B8D;
+  line-height: 1.8;
+  margin-bottom: 12px;
+}
+
+.rules {
+  background: var(--blue-dark);
+  color: white;
+}
+
+.rule {
+  display: flex;
+  gap: 13px;
+  margin: 15px 0;
+  align-items: flex-start;
+  line-height: 1.6;
+}
+
+.rule span { font-size: 23px; }
+
+/* JEUX */
+.game-section { background: white; }
+
+.game-tabs {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 28px;
+}
+
+.tab-btn {
+  border: 2px solid var(--border);
+  background: white;
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 12px 20px;
+  font-weight: 900;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.tab-btn:hover {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.tab-btn.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.game-box {
+  background: #F4F8FB;
+  border: 1px solid #E2EDF5;
+  border-radius: 28px;
+  max-width: 850px;
+  margin: auto;
+  padding: 35px;
+  min-height: 385px;
+}
+
+.game { display: none; }
+.game.active { display: block; }
+
+.score-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 25px;
+  font-weight: 900;
+}
+
+.question-count { color: #758697; }
+
+.score-pill {
+  background: #E5F2FA;
+  color: var(--blue);
+  border-radius: 30px;
+  padding: 9px 15px;
+}
+
+.question {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 27px;
+  line-height: 1.45;
+  margin-bottom: 22px;
+}
+
+.answers { display: grid; gap: 12px; }
+
+.answer {
+  background: white;
+  border: 2px solid #E2EAF0;
+  border-radius: 15px;
+  padding: 15px 18px;
+  font-size: 16px;
+  font-weight: 800;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+  color: var(--ink);
+}
+
+.answer:hover:not(:disabled) {
+  border-color: var(--blue);
+  transform: translateX(3px);
+  background: #F2F9FD;
+}
+
+.answer:disabled { cursor: default; }
+
+.answer.correct {
+  background: #E2F5EC;
+  border-color: var(--green);
+  color: #147952;
+}
+
+.answer.wrong {
+  background: #FCE5E9;
+  border-color: var(--pink);
+  color: #B42C4C;
+}
+
+.feedback {
+  min-height: 28px;
+  margin-top: 18px;
+  line-height: 1.65;
+  font-weight: 800;
+}
+
+.next-btn {
+  display: none;
+  background: var(--blue);
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 12px;
+  font-weight: 900;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: .2s;
+}
+
+.next-btn:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+}
+
+.restart-btn {
+  background: var(--green);
+  color: white;
+  border: none;
+  padding: 13px 22px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 900;
+  margin-top: 20px;
+}
+
+/* MISSION */
+.mission {
+  background: var(--blue-dark);
+  color: white;
+  padding: 65px 7%;
+  text-align: center;
+}
+
+.mission .section-title small { color: #7BD3F0; }
+.mission .section-title h2 { color: white; }
+.mission .section-title p { color: #E1EDF5; }
+
+.mission-card {
+  max-width: 800px;
+  margin: auto;
+  background: #FFFFFF12;
+  border: 1px solid #FFFFFF30;
+  border-radius: 25px;
+  padding: 30px;
+  text-align: left;
+}
+
+.mission-card .question { color: white; }
+
+.mission-card .score-pill {
+  background: #FFFFFF20;
+  color: #FFDF72;
+}
+
+.mission-options { display: grid; gap: 12px; }
+
+.mission-options button {
+  background: white;
+  color: var(--ink);
+  padding: 15px 18px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  font-weight: 900;
+  text-align: left;
+  cursor: pointer;
+  transition: .2s;
+}
+
+.mission-options button:hover:not(:disabled) {
+  border-color: var(--yellow);
+  transform: translateX(3px);
+}
+
+.mission-options button:disabled { cursor: default; }
+
+.mission-options button.correct {
+  background: #DDF5E9;
+  border-color: var(--green);
+  color: #147952;
+}
+
+.mission-options button.wrong {
+  background: #FCE5E9;
+  border-color: var(--pink);
+  color: #B42C4C;
+}
+
+.mission-feedback {
+  margin-top: 18px;
+  font-weight: 900;
+  line-height: 1.7;
+  min-height: 28px;
+}
+
+.diploma {
+  display: none;
+  max-width: 720px;
+  margin: 30px auto 0;
+  padding: 35px;
+  border-radius: 25px;
+  background: var(--yellow);
+  color: var(--ink);
+  text-align: center;
+}
+
+.diploma h3 {
+  font-family: 'Fredoka', sans-serif;
+  font-size: 36px;
+  margin-bottom: 12px;
+}
+
+.diploma p {
+  line-height: 1.8;
+  margin-top: 8px;
+}
+
+footer {
+  background: #102D43;
+  color: white;
+  text-align: center;
+  padding: 25px 6%;
+  line-height: 1.8;
+}
+
+footer strong { color: #83D3F1; }
+
+/* MOBILE */
+@media(max-width: 900px) {
+  .cards { grid-template-columns: 1fr 1fr; }
+  .learn-grid { grid-template-columns: 1fr; }
+}
+
+@media(max-width: 600px) {
+  header { padding: 10px 5%; }
+  .logo img { width: 52px; height: 52px; }
+  nav { gap: 10px; }
+  nav a { font-size: 11px; }
+  .hero { padding: 55px 6%; }
+  .hero p { font-size: 16px; }
+  section { padding: 50px 6%; }
+  .section-title h2 { font-size: 33px; }
+  .cards { grid-template-columns: 1fr; }
+  .game-box { padding: 20px; }
+  .question { font-size: 23px; }
+  .mission { padding: 50px 6%; }
+  .mission-card { padding: 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <a href="#accueil">
+      <img src="data:image/png;base64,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" 
+      alt="ODD 16 – Paix, justice et institutions efficaces">
+    </a>
+  </div>
+
+  <nav>
+    <a href="#decouvrir">Découvrir</a>
+    <a href="#apprendre">Apprendre</a>
+    <a href="#jouer">Jouer</a>
+    <a href="#mission">Mission</a>
+  </nav>
+</header>
+
+<div class="brand-line"></div>
+
+<!-- ACCUEIL -->
+<div class="hero" id="accueil">
+  <div class="hero-content">
+    <div class="tag">🎯 Objectif de développement durable n°16</div>
+    <h1>La paix commence <span>avec moi !</span></h1>
+    <p>
+      Découvrons comment vivre ensemble, résoudre les conflits, respecter les autres
+      et construire un monde plus juste et plus pacifique.
+    </p>
+    <a class="btn" href="#decouvrir">🚀 Je commence l'aventure !</a>
+  </div>
+</div>
+
+<!-- JE DÉCOUVRE -->
+<section id="decouvrir">
+  <div class="section-title">
+    <small>Je découvre</small>
+    <h2>Qu'est-ce que l'ODD 16 ?</h2>
+    <p>
+      L'ODD 16 encourage la paix, la justice, le respect des droits et des institutions.
+      Chacun peut contribuer à rendre le monde meilleur !
+    </p>
+  </div>
+
+  <div class="cards">
+    <div class="card card-blue">
+      <div class="emoji">🕊️</div>
+      <h3>La paix</h3>
+      <p>Vivre sans violence, écouter les autres, accepter les différences et résoudre les conflits calmement.</p>
+    </div>
+
+    <div class="card card-yellow">
+      <div class="emoji">⚖️</div>
+      <h3>La justice</h3>
+      <p>Respecter les règles, être honnête, traiter tout le monde de manière équitable et défendre les droits de chacun.</p>
+    </div>
+
+    <div class="card card-green">
+      <div class="emoji">🤝</div>
+      <h3>Les droits</h3>
+      <p>Chaque enfant a le droit d'être protégé, d'aller à l'école, de s'exprimer et de vivre en sécurité.</p>
+    </div>
+
+    <div class="card card-pink">
+      <div class="emoji">🏛️</div>
+      <h3>Les institutions</h3>
+      <p>Les institutions contribuent à protéger les citoyens, à faire respecter les lois et à garantir la justice.</p>
+    </div>
+  </div>
+</section>
+
+<!-- J'APPRENDS -->
+<section class="learn-section" id="apprendre">
+  <div class="section-title">
+    <small>J'apprends</small>
+    <h2>Comment devenir un acteur de la paix ?</h2>
+    <p>La paix commence par de petits gestes dans notre quotidien.</p>
+  </div>
+
+  <div class="learn-grid">
+    <div class="learn-text">
+      <h3>🤔 Que faire en cas de conflit ?</h3>
+      <p>
+        Un conflit peut apparaître lorsque deux personnes ont des opinions,
+        des besoins ou des intérêts différents. Un conflit n'est pas toujours négatif.
+        Il peut nous aider à mieux nous comprendre.
+      </p>
+      <p>
+        Il est important de parler calmement, d'écouter l'autre personne
+        et de chercher une solution qui respecte tout le monde.
+      </p>
+      <p><strong>La violence n'est jamais une solution !</strong></p>
+    </div>
+
+    <div class="rules">
+      <h3>💡 Les 5 règles de la paix</h3>
+      <div class="rule"><span>👂</span><div>J'écoute les autres sans les interrompre.</div></div>
+      <div class="rule"><span>💬</span><div>Je parle calmement et poliment.</div></div>
+      <div class="rule"><span>❤️</span><div>Je respecte les émotions et les opinions des autres.</div></div>
+      <div class="rule"><span>🤝</span><div>Je cherche une solution ensemble.</div></div>
+      <div class="rule"><span>🙋</span><div>Je demande de l'aide si je ne peux pas résoudre le conflit.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- JE JOUE -->
+<section class="game-section" id="jouer">
+  <div class="section-title">
+    <small>Je teste mes connaissances</small>
+    <h2>🎮 Place aux jeux !</h2>
+    <p>Choisis un jeu, réponds aux questions et gagne des points pour la paix !</p>
+  </div>
+
+  <div class="game-tabs">
+    <button class="tab-btn active" data-game="quiz">🧠 Quiz sur la paix</button>
+    <button class="tab-btn" data-game="situations">🤝 Situations</button>
+    <button class="tab-btn" data-game="vrai">✅ Vrai ou faux</button>
+  </div>
+
+  <div class="game-box">
+
+    <!-- QUIZ -->
+    <div class="game active" id="quiz">
+      <div class="score-line">
+        <span class="question-count" id="quiz-count"></span>
+        <span class="score-pill">⭐ Score : <span id="quiz-score">0</span></span>
+      </div>
+      <div class="question" id="quiz-question"></div>
+      <div class="answers" id="quiz-answers"></div>
+      <div class="feedback" id="quiz-feedback"></div>
+      <button class="next-btn" id="quiz-next">Question suivante ➜</button>
+    </div>
+
+    <!-- SITUATIONS -->
+    <div class="game" id="situations">
+      <div class="score-line">
+        <span class="question-count" id="situations-count"></span>
+        <span class="score-pill">⭐ Score : <span id="situations-score">0</span></span>
+      </div>
+      <div class="question" id="situations-question"></div>
+      <div class="answers" id="situations-answers"></div>
+      <div class="feedback" id="situations-feedback"></div>
+      <button class="next-btn" id="situations-next">Situation suivante ➜</button>
+    </div>
+
+    <!-- VRAI OU FAUX -->
+    <div class="game" id="vrai">
+      <div class="score-line">
+        <span class="question-count" id="vrai-count"></span>
+        <span class="score-pill">⭐ Score : <span id="vrai-score">0</span></span>
+      </div>
+      <div class="question" id="vrai-question"></div>
+      <div class="answers" id="vrai-answers"></div>
+      <div class="feedback" id="vrai-feedback"></div>
+      <button class="next-btn" id="vrai-next">Question suivante ➜</button>
+    </div>
+
+  </div>
+</section>
+
+<!-- MISSION PAIX -->
+<div class="mission" id="mission">
+  <div class="section-title">
+    <small>Défi final</small>
+    <h2>🏆 Mission Paix</h2>
+    <p>
+      Résous les situations et montre que tu sais agir avec respect,
+      honnêteté et solidarité !
+    </p>
+  </div>
+
+  <div class="mission-card" id="mission-card">
+    <div class="score-line">
+      <span id="mission-count"></span>
+      <span class="score-pill">🌟 <span id="mission-score">0</span> points</span>
+    </div>
+    <div class="question" id="mission-question"></div>
+    <div class="mission-options" id="mission-options"></div>
+    <div class="mission-feedback" id="mission-feedback"></div>
+    <button class="next-btn" id="mission-next">Mission suivante ➜</button>
+  </div>
+
+  <div class="diploma" id="diploma">
+    <h3>🎉 Félicitations !</h3>
+    <p>Tu as terminé la Mission Paix !</p>
+    <p style="font-size:22px;margin:15px 0;">🏅 Ambassadeur / Ambassadrice de la paix 🏅</p>
+    <p>
+      Tu sais écouter, respecter, coopérer et résoudre les conflits sans violence.
+      Continue à faire vivre la paix chaque jour !
+    </p>
+    <p id="final-score" style="font-weight:900;margin-top:15px"></p>
+    <button class="btn" id="mission-restart">🔄 Rejouer la mission</button>
+  </div>
+</div>
+
+<footer>
+  <p>🌍 <strong>ODD 16</strong> – Paix, justice et institutions efficaces</p>
+  <p>Chaque geste compte. Chaque voix compte. <strong>La paix commence avec moi ! 🕊️</strong></p>
+</footer>
+
+<div class="brand-line"></div>
+
+<script>
+/* =========================================
+   DONNÉES DES JEUX
+========================================= */
+
+const gamesData = {
+  quiz: [
+    {
+      question: "Que signifie vivre en paix ?",
+      answers: [
+        "Ne jamais parler aux autres",
+        "Vivre sans violence et respecter les autres",
+        "Toujours gagner les disputes"
+      ],
+      correct: 1,
+      explanation: "La paix signifie vivre sans violence, dans le respect et la solidarité."
+    },
+    {
+      question: "Que faire quand on est en désaccord avec un ami ?",
+      answers: [
+        "Crier plus fort",
+        "Se battre",
+        "Parler calmement et écouter"
+      ],
+      correct: 2,
+      explanation: "Le dialogue et l'écoute permettent de trouver une solution pacifique."
+    },
+    {
+      question: "Pourquoi les règles sont-elles importantes ?",
+      answers: [
+        "Elles protègent les droits et garantissent le respect",
+        "Elles empêchent les enfants de jouer",
+        "Elles sont inutiles"
+      ],
+      correct: 0,
+      explanation: "Les règles aident à vivre ensemble et protègent chacun."
+    },
+    {
+      question: "Que signifie la justice ?",
+      answers: [
+        "Favoriser ses amis",
+        "Traiter chacun de manière équitable",
+        "Punir tout le monde"
+      ],
+      correct: 1,
+      explanation: "La justice signifie respecter les droits et traiter les personnes équitablement."
+    },
+    {
+      question: "Comment contribuer à la paix dans sa classe ?",
+      answers: [
+        "Exclure les autres",
+        "Se moquer de ses camarades",
+        "Respecter, aider et coopérer"
+      ],
+      correct: 2,
+      explanation: "Le respect, l'entraide et la coopération contribuent à la paix."
+    }
+  ],
+
+  situations: [
+    {
+      question: "Deux camarades veulent utiliser le même ballon pendant la récréation. Que proposes-tu ?",
+      answers: [
+        "Je prends le ballon et je pars.",
+        "Je propose de jouer ensemble ou de partager le temps.",
+        "Je me fâche et je crie."
+      ],
+      correct: 1,
+      explanation: "Partager et discuter permettent de trouver une solution qui respecte tout le monde."
+    },
+    {
+      question: "Un élève se moque de ton accent. Comment réagis-tu ?",
+      answers: [
+        "Je lui explique calmement que ses paroles me blessent et je demande de l'aide si nécessaire.",
+        "Je l'insulte aussi.",
+        "Je me moque de tous ses défauts."
+      ],
+      correct: 0,
+      explanation: "Il faut exprimer ses émotions sans violence et demander de l'aide à un adulte si la situation continue."
+    },
+    {
+      question: "Tu vois un camarade seul et triste dans la cour. Que fais-tu ?",
+      answers: [
+        "Je l'ignore.",
+        "Je ris de lui.",
+        "Je vais lui parler, l'écouter et lui proposer de jouer avec nous."
+      ],
+      correct: 2,
+      explanation: "La solidarité et l'inclusion sont des gestes importants pour construire la paix."
+    },
+    {
+      question: "Ton équipe n'est pas d'accord sur les règles d'un jeu. Comment agir ?",
+      answers: [
+        "Je quitte le jeu en colère.",
+        "Nous discutons et choisissons ensemble des règles justes.",
+        "J'impose mes règles."
+      ],
+      correct: 1,
+      explanation: "Une décision commune et des règles équitables aident à résoudre les conflits."
+    }
+  ],
+
+  vrai: [
+    {
+      question: "La violence est une bonne solution pour résoudre un conflit.",
+      answers: ["Vrai", "Faux"],
+      correct: 1,
+      explanation: "La violence aggrave les conflits. Le dialogue est préférable."
+    },
+    {
+      question: "Chaque enfant a le droit d'être protégé contre la violence.",
+      answers: ["Vrai", "Faux"],
+      correct: 0,
+      explanation: "Tous les enfants ont le droit de vivre en sécurité."
+    },
+    {
+      question: "Écouter les autres aide à résoudre les désaccords.",
+      answers: ["Vrai", "Faux"],
+      correct: 0,
+      explanation: "L'écoute permet de mieux comprendre les besoins de chacun."
+    },
+    {
+      question: "La justice signifie que certaines personnes ont plus de droits que les autres.",
+      answers: ["Vrai", "Faux"],
+      correct: 1,
+      explanation: "La justice repose sur l'égalité des droits et l'équité."
+    },
+    {
+      question: "Je peux contribuer à la paix par mes gestes quotidiens.",
+      answers: ["Vrai", "Faux"],
+      correct: 0,
+      explanation: "Chaque geste de respect, d'entraide et de solidarité compte."
+    }
+  ]
+};
+
+const missionData = [
+  {
+    question: "Un camarade est exclu d'un groupe parce qu'il est différent. Que fais-tu ?",
+    answers: [
+      "Je l'invite à rejoindre le groupe et je rappelle l'importance du respect.",
+      "Je fais comme si je ne voyais rien.",
+      "Je l'exclus aussi."
+    ],
+    correct: 0,
+    explanation: "La paix signifie accepter les différences, inclure chacun et refuser la discrimination."
+  },
+  {
+    question: "Deux élèves se disputent et commencent à se pousser. Quelle est la meilleure réaction ?",
+    answers: [
+      "Je les encourage à se battre.",
+      "Je cherche à calmer la situation et j'appelle un adulte si nécessaire.",
+      "Je filme la scène pour la partager."
+    ],
+    correct: 1,
+    explanation: "Il faut prévenir la violence, protéger les personnes et demander de l'aide."
+  },
+  {
+    question: "Un ami te demande de mentir pour éviter une conséquence juste. Que fais-tu ?",
+    answers: [
+      "Je mens pour lui.",
+      "Je refuse de dire la vérité.",
+      "Je reste honnête et j'encourage mon ami à assumer ses actes."
+    ],
+    correct: 2,
+    explanation: "L'honnêteté, la responsabilité et le respect des règles contribuent à la justice."
+  }
+];
+
+/* =========================================
+   MOTEUR COMMUN DES JEUX
+========================================= */
+
+const gameStates = {};
+
+Object.keys(gamesData).forEach(id => {
+  gameStates[id] = {
+    index: 0,
+    score: 0,
+    locked: false,
+    finished: false
+  };
+});
+
+gameStates.mission = {
+  index: 0,
+  score: 0,
+  locked: false,
+  finished: false
+};
+
+function renderGame(id) {
+  const mission = id === "mission";
+  const data = mission ? missionData : gamesData[id];
+  const state = gameStates[id];
+
+  const count = document.getElementById(id + "-count");
+  const score = document.getElementById(id + "-score");
+  const question = document.getElementById(id + "-question");
+  const answers = document.getElementById(id + (mission ? "-options" : "-answers"));
+  const feedback = document.getElementById(id + "-feedback");
+  const next = document.getElementElementById
+    ? document.getElementById(id + "-next")
+    : document.getElementById(id + "-next");
+
+  if (!count || !score || !question || !answers || !feedback || !next) {
+    console.error("Élément HTML manquant pour :", id);
+    return;
+  }
+
+  // Fin du jeu
+  if (state.finished) {
+    count.textContent = "Jeu terminé !";
+    score.textContent = state.score;
+
+    question.textContent = mission
+      ? "🎉 Bravo ! Tu as terminé toutes les missions !"
+      : `🎉 Jeu terminé ! Tu as obtenu ${state.score}/${data.length} points.`;
+
+    answers.innerHTML = "";
+
+    feedback.textContent = mission
+      ? "Tu as montré que tu sais agir avec respect et solidarité."
+      : (state.score === data.length
+          ? "Excellent ! Toutes les réponses sont correctes !"
+          : "Continue à apprendre et réessaie pour améliorer ton score !");
+
+    next.style.display = "none";
+
+    if (mission) {
+      document.getElementById("mission-card").style.display = "none";
+      document.getElementById("diploma").style.display = "block";
+      document.getElementById("final-score").textContent =
+        `Résultat : ${state.score}/${data.length} missions réussies !`;
+    } else {
+      const restart = document.createElement("button");
+      restart.className = "restart-btn";
+      restart.textContent = "🔄 Recommencer";
+      restart.type = "button";
+      restart.addEventListener("click", () => restartGame(id));
+      answers.appendChild(restart);
+    }
+    return;
+  }
+
+  const current = data[state.index];
+
+  count.textContent = mission
+    ? `Mission ${state.index + 1}/${data.length}`
+    : `Question ${state.index + 1}/${data.length}`;
+
+  score.textContent = state.score;
+  question.textContent = current.question;
+  feedback.textContent = "";
+  answers.innerHTML = "";
+  next.style.display = "none";
+  state.locked = false;
+
+  current.answers.forEach((answer, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = mission ? "" : "answer";
+    button.textContent = answer;
+
+    button.addEventListener("click", () => checkAnswer(id, i, button));
+
+    answers.appendChild(button);
+  });
+}
+
+function checkAnswer(id, chosen, clickedButton) {
+  const mission = id === "mission";
+  const data = mission ? missionData : gamesData[id];
+  const state = gameStates[id];
+
+  // Une seule réponse autorisée par question
+  if (state.locked || state.finished) return;
+  state.locked = true;
+
+  const current = data[state.index];
+  const isCorrect = chosen === current.correct;
+
+  const answers = document.getElementById(id + (mission ? "-options" : "-answers"));
+  const feedback = document.getElementById(id + "-feedback");
+  const score = document.getElementById(id + "-score");
+  const next = document.getElementById(id + "-next");
+
+  // Désactiver tous les boutons après la réponse
+  const buttons = answers.querySelectorAll("button");
+
+  buttons.forEach((button, i) => {
+    button.disabled = true;
+
+    if (i === current.correct) {
+      button.classList.add("correct");
+    }
+  });
+
+  // Ajouter un point uniquement si la réponse est correcte
+  if (isCorrect) {
+    state.score++;
+    clickedButton.classList.add("correct");
+    feedback.textContent = "🎉 Bravo ! Bonne réponse ! " + current.explanation;
+  } else {
+    clickedButton.classList.add("wrong");
+    feedback.textContent = "💡 " + current.explanation;
+  }
+
+  // Mise à jour du score
+  score.textContent = state.score;
+
+  // Bouton suivant
+  next.style.display = "inline-block";
+  next.textContent = state.index === data.length - 1
+    ? (mission ? "Terminer la mission 🏆" : "Voir mon résultat 🏆")
+    : (mission ? "Mission suivante ➜" : "Question suivante ➜");
+}
+
+function nextQuestion(id) {
+  const mission = id === "mission";
+  const data = mission ? missionData : gamesData[id];
+  const state = gameStates[id];
+
+  if (!state.locked || state.finished) return;
+
+  if (state.index < data.length - 1) {
+    state.index++;
+    renderGame(id);
+  } else {
+    state.finished = true;
+    renderGame(id);
+  }
+}
+
+function restartGame(id) {
+  gameStates[id] = {
+    index: 0,
+    score: 0,
+    locked: false,
+    finished: false
+  };
+
+  if (id === "mission") {
+    document.getElementById("mission-card").style.display = "block";
+    document.getElementById("diploma").style.display = "none";
+  }
+
+  renderGame(id);
+}
+
+/* =========================================
+   NAVIGATION ENTRE LES JEUX
+========================================= */
+
+document.querySelectorAll(".tab-btn").forEach(button => {
+  button.addEventListener("click", () => {
+    const id = button.dataset.game;
+
+    document.querySelectorAll(".game").forEach(game => {
+      game.classList.remove("active");
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(tab => {
+      tab.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+    button.classList.add("active");
+  });
+});
+
+/* =========================================
+   BOUTONS SUIVANTS
+========================================= */
+
+document.getElementById("quiz-next").addEventListener("click", () => nextQuestion("quiz"));
+document.getElementById("situations-next").addEventListener("click", () => nextQuestion("situations"));
+document.getElementById("vrai-next").addEventListener("click", () => nextQuestion("vrai"));
+document.getElementById("mission-next").addEventListener("click", () => nextQuestion("mission"));
+
+document.getElementById("mission-restart").addEventListener("click", () => restartGame("mission"));
+
+/* =========================================
+   LANCEMENT INITIAL
+========================================= */
+
+renderGame("quiz");
+renderGame("situations");
+renderGame("vrai");
+renderGame("mission");
+
+</script>
+</body>
+</html>
